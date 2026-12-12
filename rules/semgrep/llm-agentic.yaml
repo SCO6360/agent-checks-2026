@@ -1,0 +1,47 @@
+rules:
+  - id: llm-output-to-exec
+    languages: [python]
+    severity: ERROR
+    message: Model output reaches eval/exec/subprocess. Parse into a schema and dispatch to allowlisted actions.
+    metadata:
+      category: agentic
+      confidence: MEDIUM
+      title: LLM output executed (OWASP LLM05)
+      references: [https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/]
+    mode: taint
+    pattern-sources:
+      - pattern-either:
+          - pattern: $C.messages.create(...)
+          - pattern: $C.chat.completions.create(...)
+          - pattern: ollama.chat(...)
+          - pattern: ollama.generate(...)
+          - pattern: $LLM.invoke(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+          - pattern: os.system(...)
+          - pattern: subprocess.$F(...)
+  - id: llm-no-max-tokens-openai
+    languages: [python]
+    severity: INFO
+    message: Chat completion without max_tokens; set a ceiling to bound cost (OWASP LLM10).
+    metadata: {category: llm, confidence: LOW, title: Unbounded LLM output}
+    patterns:
+      - pattern: $C.chat.completions.create(...)
+      - pattern-not: $C.chat.completions.create(..., max_tokens=$M, ...)
+      - pattern-not: $C.chat.completions.create(..., max_completion_tokens=$M, ...)
+  - id: hf-trust-remote-code
+    languages: [python]
+    severity: ERROR
+    message: trust_remote_code=True executes code from the model repo. Pin a reviewed revision or avoid.
+    metadata: {category: llm, confidence: HIGH, title: Remote model code trusted (LLM03)}
+    pattern: $F(..., trust_remote_code=True, ...)
+  - id: user-input-in-system-prompt
+    languages: [python]
+    severity: WARNING
+    message: Request data interpolated into a system prompt. Keep untrusted input in the user turn, delimited.
+    metadata: {category: llm, confidence: LOW, title: Untrusted input in system prompt (LLM01)}
+    pattern-either:
+      - pattern: '{"role": "system", "content": f"...{$X}..."}'
+      - pattern: '$C.messages.create(..., system=f"...{$X}...", ...)'

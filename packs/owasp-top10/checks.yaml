@@ -1,0 +1,64 @@
+name: owasp-top10
+version: "2021"
+description: OWASP Top 10 web application risks.
+checks:
+  - id: A01
+    title: Broken access control
+    severity: high
+    category: config
+    look_for: endpoints without authz checks, IDOR (object ids from user without ownership check), path traversal
+    references: [https://owasp.org/Top10/A01_2021-Broken_Access_Control/]
+  - id: A02
+    title: Cryptographic failures
+    severity: high
+    category: crypto
+    look_for: md5/sha1 for passwords, ECB, static IVs, random instead of secrets, TLS verification off, plaintext secrets
+    references: [https://owasp.org/Top10/A02_2021-Cryptographic_Failures/]
+  - id: A03
+    title: Injection
+    severity: high
+    category: injection
+    look_for: SQL/NoSQL/OS command/LDAP/template injection, XSS via unescaped output, eval
+    references: [https://owasp.org/Top10/A03_2021-Injection/]
+  - id: A04
+    title: Insecure design
+    severity: medium
+    category: swe
+    look_for: missing rate limiting, no abuse-case handling, trust in client-side checks
+    references: [https://owasp.org/Top10/A04_2021-Insecure_Design/]
+  - id: A05
+    title: Security misconfiguration
+    severity: medium
+    category: config
+    look_for: debug on, default creds, wildcard CORS, verbose errors, privileged containers, services bound to 0.0.0.0
+    references: [https://owasp.org/Top10/A05_2021-Security_Misconfiguration/]
+  - id: A06
+    title: Vulnerable and outdated components
+    severity: medium
+    category: dependency
+    look_for: old pinned versions with known CVEs, end-of-life base images
+    references: [https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/]
+  - id: A07
+    title: Identification and authentication failures
+    severity: high
+    category: config
+    look_for: weak session handling, JWT without signature/expiry checks, missing MFA hooks, credential stuffing exposure
+    references: [https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/]
+  - id: A08
+    title: Software and data integrity failures
+    severity: high
+    category: injection
+    look_for: unsafe deserialization (pickle, yaml.load), unsigned updates, CI pulling unpinned actions
+    references: [https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/]
+  - id: A09
+    title: Security logging and monitoring failures
+    severity: low
+    category: swe
+    look_for: auth failures and sensitive actions not logged, logs without context
+    references: [https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/]
+  - id: A10
+    title: Server-side request forgery
+    severity: high
+    category: injection
+    look_for: fetching user-supplied URLs without allowlist, access to internal metadata/LAN addresses
+    references: [https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/]

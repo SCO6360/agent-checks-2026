@@ -1,0 +1,65 @@
+name: owasp-llm-top10
+version: "2025"
+description: OWASP Top 10 for LLM applications (2025).
+applies_to: []
+checks:
+  - id: LLM01
+    title: Prompt injection
+    severity: high
+    category: llm
+    look_for: untrusted text (user input, web pages, files, tool output, emails) concatenated into prompts without separation; instruction text aimed at an AI inside data
+    references: [https://genai.owasp.org/llmrisk/llm01-prompt-injection/]
+  - id: LLM02
+    title: Sensitive information disclosure
+    severity: high
+    category: llm
+    look_for: secrets, PII or internal data placed in prompts, system prompts or logged completions
+    references: [https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/]
+  - id: LLM03
+    title: Supply chain
+    severity: medium
+    category: dependency
+    look_for: unpinned models/adapters, trust_remote_code, models or datasets from unverified sources
+    references: [https://genai.owasp.org/llmrisk/llm032025-supply-chain/]
+  - id: LLM04
+    title: Data and model poisoning
+    severity: medium
+    category: llm
+    look_for: training/fine-tuning or RAG ingestion from unvalidated sources
+    references: [https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/]
+  - id: LLM05
+    title: Improper output handling
+    severity: critical
+    category: llm
+    look_for: model output passed to eval/exec/shell/SQL/HTML/file paths without validation
+    references: [https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/]
+  - id: LLM06
+    title: Excessive agency
+    severity: high
+    category: agentic
+    look_for: agents with broad tools (shell, filesystem, network, email) without allowlists, scoping or human approval
+    references: [https://genai.owasp.org/llmrisk/llm062025-excessive-agency/]
+  - id: LLM07
+    title: System prompt leakage
+    severity: medium
+    category: llm
+    look_for: secrets or authorisation logic placed in system prompts
+    references: [https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/]
+  - id: LLM08
+    title: Vector and embedding weaknesses
+    severity: medium
+    category: llm
+    look_for: shared vector stores without tenant isolation, unvalidated documents in RAG indexes
+    references: [https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/]
+  - id: LLM09
+    title: Misinformation / overreliance
+    severity: low
+    category: llm
+    look_for: model output used for security or financial decisions without verification
+    references: [https://genai.owasp.org/llmrisk/llm092025-misinformation/]
+  - id: LLM10
+    title: Unbounded consumption
+    severity: medium
+    category: llm
+    look_for: no max_tokens, no rate limit, unbounded agent loops or retries, no cost ceiling
+    references: [https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/]

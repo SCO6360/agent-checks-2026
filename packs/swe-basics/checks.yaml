@@ -1,0 +1,44 @@
+name: swe-basics
+version: "1"
+description: Software-engineering fundamentals that affect security and reliability.
+checks:
+  - id: SWE01
+    title: Missing input validation at trust boundaries
+    severity: medium
+    category: swe
+    look_for: request/CLI/file/env input used without type, range or format validation
+  - id: SWE02
+    title: Errors swallowed or leaked
+    severity: low
+    category: swe
+    look_for: bare except/pass, stack traces or internal details returned to clients
+  - id: SWE03
+    title: Missing timeouts and resource limits
+    severity: low
+    category: swe
+    look_for: network calls, subprocesses, loops or queues without timeouts, size or retry limits
+  - id: SWE04
+    title: Hardcoded configuration
+    severity: low
+    category: config
+    look_for: URLs, hosts, ports, paths or credentials embedded in code instead of config
+  - id: SWE05
+    title: Insecure temporary files and paths
+    severity: medium
+    category: swe
+    look_for: predictable /tmp names, path joins with user input, missing path normalisation
+  - id: SWE06
+    title: Sensitive data in logs
+    severity: medium
+    category: secrets
+    look_for: logging of tokens, passwords, full requests/responses, PII or prompts with secrets
+  - id: SWE07
+    title: Unpinned or unreviewed dependencies
+    severity: low
+    category: dependency
+    look_for: unpinned versions, install from URLs/branches, curl | sh in scripts or Dockerfiles
+  - id: SWE08
+    title: Concurrency and state hazards
+    severity: low
+    category: swe
+    look_for: shared mutable globals, race conditions on files, check-then-act (TOCTOU)

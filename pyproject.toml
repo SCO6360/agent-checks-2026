@@ -1,0 +1,77 @@
+[project]
+name = "agent-checks"
+version = "0.1.0"
+description = "Private, offline-first security review agent for local repositories (deterministic scanners + LLM)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "pydantic>=2.7",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Free/OSS scanners that ship as Python packages. Gitleaks, Hadolint and osv-scanner are
+# standalone binaries: install them separately (see docs/providers.md) - they are optional.
+scanners = [
+    "bandit>=1.7.9",
+    "detect-secrets>=1.5",
+    "semgrep>=1.80",
+    "pip-audit>=2.7",
+    "checkov>=3.2",
+]
+anthropic = ["anthropic>=0.40"]
+
+[project.scripts]
+agent-checks = "agent_checks.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-pyyaml>=6.0",
+    "respx>=0.21",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_checks"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"packs" = "agent_checks/_data/packs"
+"rules" = "agent_checks/_data/rules"
+"config/agent-checks.example.toml" = "agent_checks/_data/agent-checks.example.toml"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PL", "N"]
+ignore = ["PLR0913", "PLR0917", "PLR2004", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR2004"]
+"src/agent_checks/cli.py" = ["PLR0912"]  # Typer commands map flags to settings
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["anthropic.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,21 @@
+# Inventory of services in your Proxmox stack. Copy to a private location
+# (this repo gitignores config/services.yaml). Used to:
+#  - flag hardcoded internal hostnames/IPs in code (AC-INV-001)
+#  - give the LLM context about what is internal vs public
+services:
+  - name: ollama
+    host: ollama.lan
+    ip: 10.0.10.20
+    ports: [11434]
+    exposure: internal
+    notes: GPU LXC, no auth - must never be internet-facing
+  - name: reverse-proxy
+    host: proxy.lan
+    ip: 10.0.10.2
+    ports: [80, 443]
+    exposure: public
+  - name: postgres
+    host: db.lan
+    ip: 10.0.10.30
+    ports: [5432]
+    exposure: internal

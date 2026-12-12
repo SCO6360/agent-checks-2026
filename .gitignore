@@ -1,0 +1,47 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+# uv.lock IS committed (reproducible installs)
+
+# agent-checks local state
+# .agent-checks/baseline.json IS committed (accepted findings)
+.agent-checks/cache/
+reports/
+*.sarif
+# Real inventory of your Proxmox services stays private: copy services.example.yaml
+config/services.yaml
+config/*.local.*
+agent-checks.local.toml
+
+# Secrets - never commit; keys come from environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Editors / OS (Windows + WSL)
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Logs
+*.log

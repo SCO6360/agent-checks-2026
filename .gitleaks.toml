@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Intentionally vulnerable test fixtures"
+paths = ['''tests/fixtures/''']

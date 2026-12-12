@@ -1,0 +1,50 @@
+name: agentic
+version: "1"
+description: Risks specific to autonomous agents, tool use and MCP (OWASP Agentic threats).
+checks:
+  - id: AG01
+    title: Tool without allowlist or argument validation
+    severity: high
+    category: agentic
+    look_for: tool handlers that run arbitrary commands, paths, URLs or SQL from model-chosen arguments
+    references: [https://genai.owasp.org/initiatives/agentic-security-initiative/]
+  - id: AG02
+    title: No human approval for destructive or external actions
+    severity: high
+    category: agentic
+    look_for: delete, send, pay, deploy, push or write actions executed without confirmation
+  - id: AG03
+    title: Unbounded agent loop
+    severity: medium
+    category: agentic
+    look_for: while-true agent loops without max steps, budget, timeout or cancellation
+  - id: AG04
+    title: Over-privileged credentials for the agent
+    severity: high
+    category: agentic
+    look_for: agent using admin tokens, root, broad cloud roles or the user's full credentials
+  - id: AG05
+    title: Untrusted tool/MCP server or tool output trusted as instructions
+    severity: high
+    category: agentic
+    look_for: third-party MCP servers or plugins loaded without pinning; tool results fed back as system/developer messages
+  - id: AG06
+    title: Memory / context poisoning
+    severity: medium
+    category: agentic
+    look_for: persistent agent memory written from untrusted content and reused across sessions or users
+  - id: AG07
+    title: Missing audit trail of agent actions
+    severity: low
+    category: agentic
+    look_for: tool calls and decisions not logged with inputs, outputs and identity
+  - id: AG08
+    title: Sandbox escape surface
+    severity: high
+    category: agentic
+    look_for: code execution tools without container/VM isolation, docker.sock mounts, host network
+  - id: AG09
+    title: Model endpoint exposure
+    severity: medium
+    category: llm
+    look_for: Ollama/vLLM/LLM gateways reachable without auth, bound to 0.0.0.0, CORS *

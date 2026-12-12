@@ -1,0 +1,3 @@
+# Config for scanning THIS repository (self-scan in CI). Fixtures are intentionally vulnerable.
+[scan]
+exclude = ["tests/fixtures/**", "rules/**", ".venv/**", "node_modules/**", "dist/**", "build/**"]

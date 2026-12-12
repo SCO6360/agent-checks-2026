@@ -1,0 +1,50 @@
+# agent-checks configuration. Copy to <repo>/agent-checks.toml or
+# ~/.config/agent-checks/config.toml. NEVER put API keys here - use environment variables.
+
+packs = ["swe-basics", "owasp-top10", "owasp-llm-top10", "agentic"]
+# Your own principles/checklist repo (any dir or git URL containing */checks.yaml):
+extra_pack_sources = [
+  # "git@github.com:<you>/security-principles.git",
+  # "~/src/security-principles",
+]
+# Inventory of your Proxmox services (see config/services.example.yaml)
+# services_file = "~/.config/agent-checks/services.yaml"
+
+[scan]
+mode = "diff"          # "diff" = changes vs base_ref + uncommitted; "all" = whole repo
+base_ref = "main"
+offline = false        # true = skip pip-audit / osv-scanner (they query free advisory DBs)
+scanner_timeout_s = 300
+scanners = ["builtin", "bandit", "semgrep", "gitleaks", "detect-secrets",
+            "pip-audit", "osv-scanner", "checkov", "hadolint"]
+
+[policy]
+fail_on = "high"       # exit 1 if any finding >= this: info|low|medium|high|critical
+min_confidence = 0.3
+baseline_file = ".agent-checks/baseline.json"
+
+[llm]
+# Tried in order; the first healthy, permitted provider is used.
+# Non-localhost providers (incl. your Proxmox Ollama hosts and Claude) need --allow-remote.
+chain = ["ollama:local", "ollama:proxmox"]
+max_files = 200
+max_file_bytes = 60000
+concurrency = 2
+triage_scanner_findings = true
+redact_secrets = true
+
+[llm.ollama.local]
+url = "http://localhost:11434"
+model = "qwen2.5-coder:7b"
+num_ctx = 16384
+
+[llm.ollama.proxmox]
+url = "http://ollama.lan:11434"
+model = "qwen2.5-coder:32b"
+# Set remote = false only if you consider this host as trusted as localhost.
+# remote = false
+
+[llm.anthropic]
+model = "claude-sonnet-5-5"
+api_key_env = "ANTHROPIC_API_KEY"
+max_tokens = 4096
